@@ -48,6 +48,16 @@ jobs:
   mirror:
     runs-on: ubuntu-latest
     steps:
+      - name: Check the release token
+        env:
+          GH_TOKEN: ${{ secrets.token }}
+          PUBLIC_REPO: ${{ inputs.public_repo }}
+        run: |
+          if ! gh api "repos/$PUBLIC_REPO" >/dev/null 2>&1; then
+            echo "::error::RELEASES_TOKEN cannot read $PUBLIC_REPO. It is probably expired: create a new fine-grained token and replace the secret in this repository."
+            exit 1
+          fi
+
       - name: Read the source release
         id: read
         env:
