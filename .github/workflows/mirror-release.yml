@@ -147,7 +147,10 @@ jobs:
             echo "::warning::The release has no zip asset, so the site link is left alone."
             exit 0
           fi
-          git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/Ezypoly/EzySites.git" site
+          if ! git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/Ezypoly/EzySites.git" site; then
+            echo "::error::The release token cannot read Ezypoly/EzySites. Add that repository to the fine-grained token with Contents: Read and write."
+            exit 1
+          fi
           cd site
           python3 - "$DOCS_PAGE" "$PRODUCT" "$VERSION" "$url" <<'PY'
           import pathlib
@@ -183,4 +186,7 @@ jobs:
           git add -A
           git commit -m "Point the $PRODUCT download at $VERSION"
           git pull --rebase --autostash origin main
-          git push origin HEAD:main
+          if ! git push origin HEAD:main; then
+            echo "::error::The release token cannot write to Ezypoly/EzySites. Add that repository to the fine-grained token with Contents: Read and write."
+            exit 1
+          fi
