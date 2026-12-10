@@ -10,9 +10,13 @@ their checksums.
 | Tool | Version | Download | SHA-256 |
 | --- | --- | --- | --- |
 | EzyVoice Dictation | 1.4.1 | [EzyVoice-v1.4.1-win-x64.zip](https://github.com/Ezypoly/Ezy-Releases/releases/download/ezyvoice-v1.4.1/EzyVoice-v1.4.1-win-x64.zip) | `6a1d3dfdee3cce8de5605e4ae0db1c9b1a3a2ed348ade77f44c9985cc7224442` |
-| Ezy Cursor | 7.0.0 | [EzyCursor-v7.0.0-win-x64.zip](https://github.com/Ezypoly/Ezy-Releases/releases/download/ezycursor-v7.0.0/EzyCursor-v7.0.0-win-x64.zip) | `e3c7d43cb3368e08d290a7e7e066912f1624f4eba0e107022acf9f5e09828cc8` |
-| Ezy Key Cast | 1.2.0 | [EzyKeyCast-v1.2.0-win-x64.zip](https://github.com/Ezypoly/Ezy-Releases/releases/download/ezykeycast-v1.2.0/EzyKeyCast-v1.2.0-win-x64.zip) | `1f9b267710f5e6df44af1921dbb881d17c54a21d313191ecc07f1df760a718d6` |
-| Ezy Screenshot Frame | 1.2.0 | [EzyScreenshotFrame-v1.2.0-win-x64.zip](https://github.com/Ezypoly/Ezy-Releases/releases/download/ezyscreenshotframe-v1.2.0/EzyScreenshotFrame-v1.2.0-win-x64.zip) | `07a6e4d02cba9644014c09861cb40d87771aa59172d62fd47be363f5905b6025` |
+| Ezy Cursor | 7.1.0 | [EzyCursor-v7.1.0-win-x64.zip](https://github.com/Ezypoly/Ezy-Releases/releases/download/ezycursor-v7.1.0/EzyCursor-v7.1.0-win-x64.zip) | `c1e628306336c51c6920673a0879793e485bad703d7e1aeb8b8244d1e025ab5f` |
+| Ezy Key Cast | 1.3.0 | [EzyKeyCast-v1.3.0-win-x64.zip](https://github.com/Ezypoly/Ezy-Releases/releases/download/ezykeycast-v1.3.0/EzyKeyCast-v1.3.0-win-x64.zip) | `fcd5f173d33cd57bb9dd1516b58b6ad9a2f3cf1f2497cd4eea6a418a011da605` |
+| Ezy Screenshot Frame | 1.3.0 | [EzyScreenshotFrame-v1.3.0-win-x64.zip](https://github.com/Ezypoly/Ezy-Releases/releases/download/ezyscreenshotframe-v1.3.0/EzyScreenshotFrame-v1.3.0-win-x64.zip) | `ced9065b6c763954e94bdd1b659422e031eea2164d7383a180b28948b89339fc` |
+
+Ezy Cursor 7.1.0, Ezy Screenshot Frame 1.3.0 and Ezy Key Cast 1.3.0 update
+themselves from these releases on launch after verifying the download. The
+links below remain for manual installs.
 
 Every archive is portable: unpack it to a writable folder and run the `.exe`.
 Nothing is installed system-wide, and settings stay next to the program.
@@ -31,12 +35,13 @@ Nothing is installed system-wide, and settings stay next to the program.
 Windows PowerShell:
 
 ```powershell
-Get-FileHash .\EzyCursor-v7.0.0-win-x64.zip -Algorithm SHA256
+Get-FileHash .\EzyCursor-v7.1.0-win-x64.zip -Algorithm SHA256
 ```
 
-Compare the result with the SHA-256 column above or with the `SHA256SUMS.txt`
-attached to the same release, which lists the hash of the executable inside the
-archive.
+Compare the result with the SHA-256 column above (the archive hash). Each
+release also attaches `SHA256SUMS.txt`: for Ezy Cursor, Ezy Screenshot Frame and
+Ezy Key Cast it lists the hash of the executable inside the archive; for EzyVoice
+Dictation it lists the archive itself.
 
 ## How releases are tagged
 
@@ -46,9 +51,9 @@ build of one tool never hides another:
 | Tool | Tag example |
 | --- | --- |
 | EzyVoice Dictation | `ezyvoice-v1.4.0` |
-| Ezy Cursor | `ezycursor-v7.0.0` |
-| Ezy Key Cast | `ezykeycast-v1.2.0` |
-| Ezy Screenshot Frame | `ezyscreenshotframe-v1.2.0` |
+| Ezy Cursor | `ezycursor-v7.1.0` |
+| Ezy Key Cast | `ezykeycast-v1.3.0` |
+| Ezy Screenshot Frame | `ezyscreenshotframe-v1.3.0` |
 
 Older builds stay available under [Releases](https://github.com/Ezypoly/Ezy-Releases/releases)
 and keep working through their permanent download links.
