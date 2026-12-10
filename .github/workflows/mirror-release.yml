@@ -1,9 +1,9 @@
 name: Mirror a release
 
 # Called by the private product repositories when they publish a release, so the
-# public Ezy-Releases repository always carries the current download. The caller
-# passes its own repository, the tag prefix used here, and a token that may write
-# to this repository.
+# public Ezy-Releases repository always carries the current download. When the
+# caller passes a documentation page, the site link is pointed at the new archive
+# in the same run.
 
 on:
   workflow_call:
@@ -21,6 +21,11 @@ on:
         required: false
         type: string
         default: ""
+      docs_page:
+        description: Page in Ezypoly/EzySites to update, such as utilities/ezy-cursor.md
+        required: false
+        type: string
+        default: ""
       tag:
         description: Tag of the source release; empty uses the event that started the caller
         required: false
@@ -33,7 +38,7 @@ on:
         default: Ezypoly/Ezy-Releases
     secrets:
       token:
-        description: Token with contents write access to the public repository
+        description: Token with contents write access to the public repository and the site
         required: true
 
 permissions:
@@ -76,6 +81,7 @@ jobs:
           ls -l dist
 
       - name: Publish to the public repository
+        id: publish
         env:
           GH_TOKEN: ${{ secrets.token }}
           PUBLIC_REPO: ${{ inputs.public_repo }}
@@ -107,5 +113,65 @@ jobs:
             echo "Creating $PUBLIC_REPO#$public_tag"
             gh release create "$public_tag" dist/* --repo "$PUBLIC_REPO" --title "$title" --notes-file notes.md
           fi
+          archive=$(ls dist/*.zip 2>/dev/null | head -n1 | xargs -r basename)
+          echo "tag=$public_tag" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "title=$title" >> "$GITHUB_OUTPUT"
+          echo "archive=$archive" >> "$GITHUB_OUTPUT"
           gh release view "$public_tag" --repo "$PUBLIC_REPO" --json url,assets \
             --jq '"Mirrored " + .url + " with " + (.assets | length | tostring) + " asset(s)"'
+
+      - name: Point the site at the new archive
+        if: ${{ inputs.docs_page != '' }}
+        env:
+          TOKEN: ${{ secrets.token }}
+          DOCS_PAGE: ${{ inputs.docs_page }}
+          PUBLIC_TAG: ${{ steps.publish.outputs.tag }}
+          VERSION: ${{ steps.publish.outputs.version }}
+          ARCHIVE: ${{ steps.publish.outputs.archive }}
+          PRODUCT: ${{ inputs.product }}
+        run: |
+          set -euo pipefail
+          url="https://github.com/Ezypoly/Ezy-Releases/releases/download/$PUBLIC_TAG/$ARCHIVE"
+          if [ -z "$ARCHIVE" ]; then
+            echo "::warning::The release has no zip asset, so the site link is left alone."
+            exit 0
+          fi
+          git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/Ezypoly/EzySites.git" site
+          cd site
+          python3 - "$DOCS_PAGE" "$PRODUCT" "$VERSION" "$url" <<'PY'
+          import pathlib
+          import re
+          import sys
+
+          page, product, version, url = sys.argv[1:5]
+          path = pathlib.Path("EzyUtilities/docs") / page
+          text = path.read_text(encoding="utf-8")
+          pattern = re.compile(
+              r"^.*is a free download from \[GitHub Releases\]\([^)]*\)[^\n]*$",
+              re.MULTILINE,
+          )
+          match = pattern.search(text)
+          if not match:
+              raise SystemExit(f"No download line found in {path}")
+          line = f"{product} {version} is a free download from [GitHub Releases]({url})"
+          if "<br>" in match.group(0):
+              line += ".<br>"
+          else:
+              line += "."
+          updated = text[: match.start()] + line + text[match.end() :]
+          if updated == text:
+              print("The site already points at this archive.")
+              raise SystemExit(0)
+          path.write_text(updated, encoding="utf-8")
+          PY
+          if git diff --quiet; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git config user.name "Ezy Releases"
+          git config user.email "releases@ezypoly.github.io"
+          git add -A
+          git commit -m "Point the $PRODUCT download at $VERSION"
+          git pull --rebase --autostash origin main
+          git push origin HEAD:main
