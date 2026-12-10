@@ -9,7 +9,7 @@ their checksums.
 
 | Tool | Version | Download | SHA-256 |
 | --- | --- | --- | --- |
-| EzyVoice Dictation | 1.4.1 | [EzyVoice-v1.4.1-win-x64.zip](https://github.com/Ezypoly/Ezy-Releases/releases/download/ezyvoice-v1.4.1/EzyVoice-v1.4.1-win-x64.zip) | `6a1d3dfdee3cce8de5605e4ae0db1c9b1a3a2ed348ade77f44c9985cc7224442` |
+| EzyVoice Dictation | 1.4.2 | [EzyVoice-v1.4.2-win-x64.zip](https://github.com/Ezypoly/Ezy-Releases/releases/download/ezyvoice-v1.4.2/EzyVoice-v1.4.2-win-x64.zip) | `f9ef2323e347491a299fb303b3e2b92082dd83b0bc956bd37065ba68a5a34326` |
 | Ezy Cursor | 7.1.0 | [EzyCursor-v7.1.0-win-x64.zip](https://github.com/Ezypoly/Ezy-Releases/releases/download/ezycursor-v7.1.0/EzyCursor-v7.1.0-win-x64.zip) | `c1e628306336c51c6920673a0879793e485bad703d7e1aeb8b8244d1e025ab5f` |
 | Ezy Key Cast | 1.3.0 | [EzyKeyCast-v1.3.0-win-x64.zip](https://github.com/Ezypoly/Ezy-Releases/releases/download/ezykeycast-v1.3.0/EzyKeyCast-v1.3.0-win-x64.zip) | `fcd5f173d33cd57bb9dd1516b58b6ad9a2f3cf1f2497cd4eea6a418a011da605` |
 | Ezy Screenshot Frame | 1.3.0 | [EzyScreenshotFrame-v1.3.0-win-x64.zip](https://github.com/Ezypoly/Ezy-Releases/releases/download/ezyscreenshotframe-v1.3.0/EzyScreenshotFrame-v1.3.0-win-x64.zip) | `ced9065b6c763954e94bdd1b659422e031eea2164d7383a180b28948b89339fc` |
