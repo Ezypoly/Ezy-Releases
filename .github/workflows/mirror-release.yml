@@ -1,0 +1,100 @@
+name: Mirror a release
+
+# Called by the private product repositories when they publish a release, so the
+# public Ezy-Releases repository always carries the current download. The caller
+# passes its own repository, the tag prefix used here, and a token that may write
+# to this repository.
+
+on:
+  workflow_call:
+    inputs:
+      source:
+        description: Repository that publishes the release, as owner/name
+        required: true
+        type: string
+      prefix:
+        description: Tag prefix used in this repository, such as ezyvoice
+        required: true
+        type: string
+      tag:
+        description: Tag of the source release; empty uses the event that started the caller
+        required: false
+        type: string
+        default: ""
+      public_repo:
+        description: Repository that receives the mirrored release
+        required: false
+        type: string
+        default: Ezypoly/Ezy-Releases
+    secrets:
+      token:
+        description: Token with contents write access to the public repository
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read the source release
+        id: read
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE: ${{ inputs.source }}
+          TAG_INPUT: ${{ inputs.tag }}
+          EVENT_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          tag="${TAG_INPUT:-${EVENT_TAG:-}}"
+          if [ -z "$tag" ]; then
+            echo "::error::No release tag was given and this run has no release event."
+            exit 1
+          fi
+          gh release view "$tag" --repo "$SOURCE" \
+            --json tagName,name,body > release.json
+          name=$(jq -r '.name // ""' release.json)
+          jq -r '.body // ""' release.json > notes.md
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+
+      - name: Download the release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE: ${{ inputs.source }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          gh release download "${{ steps.read.outputs.tag }}" --repo "$SOURCE" --dir dist --clobber
+          test -n "$(ls -A dist)" || { echo "::error::The release has no assets to mirror."; exit 1; }
+          ls -l dist
+
+      - name: Publish to the public repository
+        env:
+          GH_TOKEN: ${{ secrets.token }}
+          PUBLIC_REPO: ${{ inputs.public_repo }}
+          PREFIX: ${{ inputs.prefix }}
+          SOURCE_TAG: ${{ steps.read.outputs.tag }}
+          SOURCE_NAME: ${{ steps.read.outputs.name }}
+        run: |
+          set -euo pipefail
+          if [[ "$SOURCE_TAG" == "$PREFIX-v"* ]]; then
+            public_tag="$SOURCE_TAG"
+          else
+            public_tag="$PREFIX-$SOURCE_TAG"
+          fi
+          title="${SOURCE_NAME:-$public_tag}"
+          if [ "$title" = "$SOURCE_TAG" ]; then
+            title="$public_tag"
+          fi
+          if gh release view "$public_tag" --repo "$PUBLIC_REPO" >/dev/null 2>&1; then
+            echo "Updating $PUBLIC_REPO#$public_tag"
+            gh release edit "$public_tag" --repo "$PUBLIC_REPO" --title "$title" --notes-file notes.md
+            gh release upload "$public_tag" dist/* --repo "$PUBLIC_REPO" --clobber
+          else
+            echo "Creating $PUBLIC_REPO#$public_tag"
+            gh release create "$public_tag" dist/* --repo "$PUBLIC_REPO" --title "$title" --notes-file notes.md
+          fi
+          gh release view "$public_tag" --repo "$PUBLIC_REPO" --json url,assets \
+            --jq '"Mirrored " + .url + " with " + (.assets | length | tostring) + " asset(s)"'
