@@ -16,6 +16,11 @@ on:
         description: Tag prefix used in this repository, such as ezyvoice
         required: true
         type: string
+      product:
+        description: Display name of the tool, used for the release title
+        required: false
+        type: string
+        default: ""
       tag:
         description: Tag of the source release; empty uses the event that started the caller
         required: false
@@ -75,17 +80,23 @@ jobs:
           GH_TOKEN: ${{ secrets.token }}
           PUBLIC_REPO: ${{ inputs.public_repo }}
           PREFIX: ${{ inputs.prefix }}
+          PRODUCT: ${{ inputs.product }}
           SOURCE_TAG: ${{ steps.read.outputs.tag }}
           SOURCE_NAME: ${{ steps.read.outputs.name }}
         run: |
           set -euo pipefail
           if [[ "$SOURCE_TAG" == "$PREFIX-v"* ]]; then
             public_tag="$SOURCE_TAG"
+            version="${SOURCE_TAG#"$PREFIX-v"}"
           else
             public_tag="$PREFIX-$SOURCE_TAG"
+            version="${SOURCE_TAG#v}"
           fi
-          title="${SOURCE_NAME:-$public_tag}"
-          if [ "$title" = "$SOURCE_TAG" ]; then
+          if [ -n "$PRODUCT" ]; then
+            title="$PRODUCT $version"
+          elif [ -n "$SOURCE_NAME" ] && [ "$SOURCE_NAME" != "$SOURCE_TAG" ]; then
+            title="$SOURCE_NAME"
+          else
             title="$public_tag"
           fi
           if gh release view "$public_tag" --repo "$PUBLIC_REPO" >/dev/null 2>&1; then
