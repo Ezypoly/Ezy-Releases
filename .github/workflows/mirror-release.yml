@@ -157,19 +157,16 @@ jobs:
           page, product, version, url = sys.argv[1:5]
           path = pathlib.Path("EzyUtilities/docs") / page
           text = path.read_text(encoding="utf-8")
-          pattern = re.compile(
-              r"^.*is a free download from \[GitHub Releases\]\([^)]*\)[^\n]*$",
-              re.MULTILINE,
-          )
+          # Only the target of the "GitHub Releases" link changes, so the sentence
+          # around it never carries a version to maintain.
+          pattern = re.compile(r"(\[GitHub Releases\]\()([^)]*)(\))")
           match = pattern.search(text)
           if not match:
-              raise SystemExit(f"No download line found in {path}")
-          line = f"{product} {version} is a free download from [GitHub Releases]({url})"
-          if "<br>" in match.group(0):
-              line += ".<br>"
-          else:
-              line += "."
-          updated = text[: match.start()] + line + text[match.end() :]
+              raise SystemExit(f"No download link found in {path}")
+          updated = (
+              text[: match.start()] + match.group(1) + url + match.group(3)
+              + text[match.end() :]
+          )
           if updated == text:
               print("The site already points at this archive.")
               raise SystemExit(0)
