@@ -13,6 +13,7 @@ their checksums.
 | Ezy Cursor | 7.1.0 | [EzyCursor-v7.1.0-win-x64.zip](https://github.com/Ezypoly/Ezy-Releases/releases/download/ezycursor-v7.1.0/EzyCursor-v7.1.0-win-x64.zip) | `c1e628306336c51c6920673a0879793e485bad703d7e1aeb8b8244d1e025ab5f` |
 | Ezy Key Cast | 1.3.0 | [EzyKeyCast-v1.3.0-win-x64.zip](https://github.com/Ezypoly/Ezy-Releases/releases/download/ezykeycast-v1.3.0/EzyKeyCast-v1.3.0-win-x64.zip) | `fcd5f173d33cd57bb9dd1516b58b6ad9a2f3cf1f2497cd4eea6a418a011da605` |
 | Ezy Screenshot Frame | 1.3.0 | [EzyScreenshotFrame-v1.3.0-win-x64.zip](https://github.com/Ezypoly/Ezy-Releases/releases/download/ezyscreenshotframe-v1.3.0/EzyScreenshotFrame-v1.3.0-win-x64.zip) | `ced9065b6c763954e94bdd1b659422e031eea2164d7383a180b28948b89339fc` |
+| Ezy CG Soft Migrator | 1.8.1 | [EzyCGMigrator-win-x64.zip](https://github.com/Ezypoly/Ezy-Releases/releases/download/ezycgsoftmigrator-v1.8.1/EzyCGMigrator-win-x64.zip) | `f81ac700920586e2c2a49fe580c8b7bc3525e327f5e3c8bda73e8359734a2b65` |
 
 Ezy Cursor 7.1.0, Ezy Screenshot Frame 1.3.0 and Ezy Key Cast 1.3.0 update
 themselves from these releases on launch after verifying the download. The
