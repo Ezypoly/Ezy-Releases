@@ -37,8 +37,11 @@ on:
         type: string
         default: Ezypoly/Ezy-Releases
     secrets:
-      token:
-        description: Token with contents write access to the public repository and the site
+      app_id:
+        description: GitHub App id registered in the account
+        required: true
+      app_private_key:
+        description: Private key of the GitHub App, used to mint a short-lived token
         required: true
 
 permissions:
@@ -48,13 +51,21 @@ jobs:
   mirror:
     runs-on: ubuntu-latest
     steps:
+      - name: Mint a token for this run
+        id: app
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ secrets.app_id }}
+          private-key: ${{ secrets.app_private_key }}
+          repositories: Ezy-Releases,EzySites
+
       - name: Check the release token
         env:
-          GH_TOKEN: ${{ secrets.token }}
+          GH_TOKEN: ${{ steps.app.outputs.token }}
           PUBLIC_REPO: ${{ inputs.public_repo }}
         run: |
           if ! gh api "repos/$PUBLIC_REPO" >/dev/null 2>&1; then
-            echo "::error::RELEASES_TOKEN cannot read $PUBLIC_REPO. It is probably expired: create a new fine-grained token and replace the secret in this repository."
+            echo "::error::The GitHub App cannot read $PUBLIC_REPO. Install it on that repository with Contents: Read and write."
             exit 1
           fi
 
@@ -93,7 +104,7 @@ jobs:
       - name: Publish to the public repository
         id: publish
         env:
-          GH_TOKEN: ${{ secrets.token }}
+          GH_TOKEN: ${{ steps.app.outputs.token }}
           PUBLIC_REPO: ${{ inputs.public_repo }}
           PREFIX: ${{ inputs.prefix }}
           PRODUCT: ${{ inputs.product }}
@@ -134,7 +145,7 @@ jobs:
       - name: Point the site at the new archive
         if: ${{ inputs.docs_page != '' }}
         env:
-          TOKEN: ${{ secrets.token }}
+          TOKEN: ${{ steps.app.outputs.token }}
           DOCS_PAGE: ${{ inputs.docs_page }}
           PUBLIC_TAG: ${{ steps.publish.outputs.tag }}
           VERSION: ${{ steps.publish.outputs.version }}
@@ -148,7 +159,7 @@ jobs:
             exit 0
           fi
           if ! git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/Ezypoly/EzySites.git" site; then
-            echo "::error::The release token cannot read Ezypoly/EzySites. Add that repository to the fine-grained token with Contents: Read and write."
+            echo "::error::The GitHub App cannot read Ezypoly/EzySites. Install it on that repository with Contents: Read and write."
             exit 1
           fi
           cd site
@@ -187,6 +198,6 @@ jobs:
           git commit -m "Point the $PRODUCT download at $VERSION"
           git pull --rebase --autostash origin main
           if ! git push origin HEAD:main; then
-            echo "::error::The release token cannot write to Ezypoly/EzySites. Add that repository to the fine-grained token with Contents: Read and write."
+            echo "::error::The GitHub App cannot write to Ezypoly/EzySites. Install it on that repository with Contents: Read and write."
             exit 1
           fi
