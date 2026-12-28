@@ -13,7 +13,7 @@ their checksums.
 | Ezy Cursor | 7.1.0 | [EzyCursor-v7.1.0-win-x64.zip](https://github.com/Ezypoly/Ezy-Releases/releases/download/ezycursor-v7.1.0/EzyCursor-v7.1.0-win-x64.zip) | `c1e628306336c51c6920673a0879793e485bad703d7e1aeb8b8244d1e025ab5f` |
 | Ezy Key Cast | 1.3.0 | [EzyKeyCast-v1.3.0-win-x64.zip](https://github.com/Ezypoly/Ezy-Releases/releases/download/ezykeycast-v1.3.0/EzyKeyCast-v1.3.0-win-x64.zip) | `fcd5f173d33cd57bb9dd1516b58b6ad9a2f3cf1f2497cd4eea6a418a011da605` |
 | Ezy Screenshot Frame | 1.3.0 | [EzyScreenshotFrame-v1.3.0-win-x64.zip](https://github.com/Ezypoly/Ezy-Releases/releases/download/ezyscreenshotframe-v1.3.0/EzyScreenshotFrame-v1.3.0-win-x64.zip) | `ced9065b6c763954e94bdd1b659422e031eea2164d7383a180b28948b89339fc` |
-| Ezy Image Sorter | 0.6.3 | [EzyImageSorter-v0.6.3-win-x64.zip](https://github.com/Ezypoly/Ezy-Releases/releases/download/ezyimagesorter-v0.6.3/EzyImageSorter-v0.6.3-win-x64.zip) | `f843f0586aa6a70059c87985ebe389ef4c0e69103d0731644af19b8dfb1a6356` |
+| Ezy Image Sorter | 0.6.4 | [EzyImageSorter-v0.6.4-win-x64.zip](https://github.com/Ezypoly/Ezy-Releases/releases/download/ezyimagesorter-v0.6.4/EzyImageSorter-v0.6.4-win-x64.zip) | `4683ff48876de24f43d405f8050e194c8784c88aa2b551dc1472524315d028f7` |
 | Ezy CG Soft Migrator | 1.8.1 | [EzyCGMigrator-win-x64.zip](https://github.com/Ezypoly/Ezy-Releases/releases/download/ezycgsoftmigrator-v1.8.1/EzyCGMigrator-win-x64.zip) | `f81ac700920586e2c2a49fe580c8b7bc3525e327f5e3c8bda73e8359734a2b65` |
 
 Ezy Cursor 7.1.0, Ezy Screenshot Frame 1.3.0 and Ezy Key Cast 1.3.0 update
@@ -57,7 +57,7 @@ build of one tool never hides another:
 | Ezy Cursor | `ezycursor-v7.1.0` |
 | Ezy Key Cast | `ezykeycast-v1.3.0` |
 | Ezy Screenshot Frame | `ezyscreenshotframe-v1.3.0` |
-| Ezy Image Sorter | `ezyimagesorter-v0.6.3` |
+| Ezy Image Sorter | `ezyimagesorter-v0.6.4` |
 
 Older builds stay available under [Releases](https://github.com/Ezypoly/Ezy-Releases/releases)
 and keep working through their permanent download links.
